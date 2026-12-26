@@ -3,436 +3,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ネミル シリーズ ｜ いくらで買える？いくらで売れる？</title>
-<meta name="description" content="中古スマホ・ゲーム・カメラ・古着の相場から、店頭の商品のネット価格、ふるさと納税の返礼品まで。値段をまとめて調べられる無料アプリ「ネミル」シリーズの紹介ページです。">
-<meta property="og:title" content="ネミル シリーズ">
-<meta property="og:description" content="いくらで買える？いくらで売れる？ 気になる値段をまとめて調べる6つの無料アプリ。">
+<title>soshiro のアプリ一覧</title>
+<meta name="description" content="soshiro が作った iPhone アプリの一覧です。値段をまとめて調べる「ネミル」シリーズ、水彩イラストの地図アプリ、ChronoJapan、熊本渋滞を紹介しています。">
+<meta property="og:title" content="soshiro のアプリ一覧">
+<meta property="og:description" content="値段を調べる、旅先をさがす。soshiro が作った無料の iPhone アプリを紹介しています。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://soshilow.github.io/">
+<link rel="canonical" href="https://soshilow.github.io/">
 <link rel="icon" href="images/icon-sumaho.png">
+<script>
+/* 以前ここにあったネミルのページへのリンク（/#camera など）を、新しい場所へ案内する */
+if (/^#(sumaho|game|camera|fashion|barcode|furusato)$/.test(location.hash)) location.replace("nemiru/index.html" + location.hash);
+</script>
 <style>
   :root {
     --ink: #111113;
-    --sub: #6e6e73;
+    --sub: #63636a;
     --paper: #f2f2f4;
-    --tile: #ffffff;
+    --line: #e6e6ea;
     --r: 28px;
     --gap: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
     background: var(--paper); color: var(--ink);
     line-height: 1.7; -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gap); }
+  a:focus-visible { outline: 3px solid #2f6fe8; outline-offset: 3px; }
+  img { display: block; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: var(--gap); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: stretch; }
+  .tile { border-radius: var(--r); background: #fff; overflow: hidden; }
 
-  /* ---------- header ---------- */
-  .top { position: sticky; top: 0; z-index: 20; padding: 12px 0; }
-  .top .bar {
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(255,255,255,.78); backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    border-radius: 999px; padding: 8px 10px 8px 22px;
-    box-shadow: 0 1px 0 rgba(0,0,0,.04);
-  }
-  .logo { font-weight: 900; font-size: 19px; letter-spacing: .06em; }
-  .nav { display: flex; gap: 4px; }
-  .nav a { display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 6px; border-radius: 999px; font-size: 13.5px; font-weight: 600; transition: background .2s; }
-  .nav a:hover { background: rgba(0,0,0,.06); }
-  .nav img { width: 26px; height: 26px; border-radius: 8px; }
+  /* ---------- 見出し ---------- */
+  .hero { grid-column: 1 / -1; background: var(--ink); color: #fff; padding: clamp(28px, 4.4vw, 60px); }
+  .hero h1 { font-size: clamp(38px, 8.4vw, 108px); font-weight: 900; line-height: 1.1; letter-spacing: -.02em; }
+  .hero p { margin-top: clamp(18px, 2.4vw, 30px); max-width: 620px; color: rgba(255,255,255,.76); font-size: clamp(15px, 1.4vw, 17px); }
 
-  /* ---------- bento base ---------- */
-  .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); margin-bottom: var(--gap); }
-  .tile { border-radius: var(--r); background: var(--tile); padding: clamp(22px, 3vw, 40px); position: relative; overflow: hidden; }
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
+  /* ---------- シリーズ ---------- */
+  .series { display: flex; flex-direction: column; }
+  .door { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 380px; padding: clamp(24px, 3vw, 40px); position: relative; }
+  .door h2 { font-size: clamp(30px, 3.9vw, 50px); font-weight: 900; line-height: 1.2; letter-spacing: -.01em; }
+  .door p { margin-top: 12px; max-width: 440px; font-size: 15px; }
+  .door .go { align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 14px; font-size: 15px; font-weight: 700; transition: transform .2s; }
+  .door:hover .go { transform: translateX(4px); }
 
-  /* ---------- hero ---------- */
-  .hero-main {
-    grid-column: span 12; background: var(--ink); color: #fff;
-    min-height: clamp(380px, 56vh, 560px);
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .2em; color: rgba(255,255,255,.55); }
-  .hero-main h1 {
-    font-size: clamp(30px, 9.9vw, 136px); font-weight: 900;
-    line-height: 1.05; letter-spacing: -.02em; margin: 24px 0;
-  }
-  .hero-main h1 .dim { color: rgba(255,255,255,.32); }
-  .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-  .hero-foot p { max-width: 520px; color: rgba(255,255,255,.72); font-size: clamp(14px, 1.4vw, 17px); }
-  .dots { display: flex; gap: 8px; }
-  .dots span { width: 14px; height: 14px; border-radius: 50%; }
+  .nemiru .door { background: #e34c4c; color: #fff; }
+  .nemiru .go { background: #fff; color: var(--ink); }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .swatches img { width: 100%; max-width: 76px; border-radius: 22%; box-shadow: 0 0 0 2px rgba(255,255,255,.3); }
 
-  /* app row: hover to expand */
-  .apps-row { grid-column: span 12; display: flex; gap: var(--gap); height: 330px; }
-  .app-tile {
-    flex: 1; min-width: 0; color: #fff; background: var(--c);
-    display: flex; flex-direction: column; justify-content: space-between;
-    transition: flex .55s cubic-bezier(.2,.7,.2,1);
-    cursor: pointer;
-  }
-  .apps-row:hover .app-tile { flex: .85; }
-  .apps-row .app-tile:hover { flex: 1.8; }
-  .app-tile img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
-  .app-tile .name { font-size: clamp(20px, 2.2vw, 30px); font-weight: 900; line-height: 1.25; word-break: keep-all; }
-  .app-tile { padding: clamp(22px, 2.4vw, 32px); }
-  .app-tile .name small { display: block; word-break: normal; font-size: 13px; font-weight: 700; opacity: .7; letter-spacing: .08em; }
-  .app-tile .more {
-    max-height: 0; opacity: 0; overflow: hidden;
-    transition: max-height .5s, opacity .35s, margin .5s;
-  }
-  .app-tile:hover .more { max-height: 200px; opacity: 1; margin-top: 14px; }
-  .more .catch { font-size: 17px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
-  .more .go { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; border-bottom: 2px solid rgba(255,255,255,.5); }
-  .app-tile .count { font-size: 13px; font-weight: 700; opacity: .8; }
-  .app-tile .count b { font-size: 34px; font-weight: 900; margin-right: 4px; }
-  .app-tile .big-glyph {
-    position: absolute; right: -10px; bottom: -40px; font-size: 220px; font-weight: 900;
-    line-height: 1; color: rgba(255,255,255,.08); pointer-events: none;
+  .maps .door { background: #a9d9e2; color: #12333b; }
+  .maps .go { background: #12333b; color: #fff; }
+  .charas { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; max-width: 420px; height: 112px; }
+  .charas img { height: 100%; width: auto; min-width: 0; object-fit: contain; }
+
+  @media (min-width: 861px) {
+    .maps .door { flex: 1; }
+    .maps .charas { height: clamp(120px, 14vw, 180px); max-width: none; }
   }
 
-  /* facts */
-  .fact { grid-column: span 3; display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; }
-  .fact .k { font-size: 13px; font-weight: 700; color: var(--sub); letter-spacing: .06em; }
-  .fact .v { font-size: clamp(34px, 4vw, 54px); font-weight: 900; line-height: 1.1; letter-spacing: -.01em; }
-  .fact .v small { font-size: .42em; font-weight: 800; margin-left: 4px; }
-  .fact p { font-size: 13.5px; color: var(--sub); }
-  .fact.ink { background: var(--ink); color: #fff; }
-  .fact.ink p, .fact.ink .k { color: rgba(255,255,255,.6); }
+  /* ---------- アプリの行 ---------- */
+  .rows { list-style: none; padding: 10px clamp(18px, 2.4vw, 32px) 16px; }
+  .rows li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; padding: 14px 0; }
+  .rows li + li { border-top: 1px solid var(--line); }
+  .rows img { width: 52px; height: 52px; border-radius: 13px; }
+  .rows b { display: block; font-size: 16px; font-weight: 800; line-height: 1.4; }
+  .rows span { display: block; font-size: 13.5px; line-height: 1.5; color: var(--sub); }
+  .get { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--paper); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s; }
+  .get:hover { background: #dfdfe5; }
+  .rows .soon { font-size: 13px; font-weight: 700; white-space: nowrap; }
 
-  /* ---------- app detail ---------- */
-  .section-label { font-size: 13px; font-weight: 800; letter-spacing: .2em; color: var(--sub); padding: 56px 6px 18px; }
-  .d-main {
-    grid-column: span 8; grid-row: span 2; background: var(--c); color: #fff;
-    display: flex; flex-direction: column; justify-content: space-between; min-height: 460px;
-  }
-  .d-main .head { display: flex; align-items: center; gap: 16px; }
-  .d-main .head img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
-  .d-main .tag { font-size: 13px; font-weight: 700; opacity: .75; letter-spacing: .06em; }
-  .d-main h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 900; line-height: 1.2; word-break: keep-all; }
-  .d-main .catch { font-size: clamp(28px, 4.2vw, 56px); font-weight: 900; line-height: 1.2; letter-spacing: -.01em; margin: 28px 0; word-break: keep-all; overflow-wrap: anywhere; }
-  .d-main .desc { opacity: .85; max-width: 560px; font-size: 15px; }
-  .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 26px; }
-  .btn-store {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: #fff; color: var(--ink); padding: 13px 22px; border-radius: 14px;
-    font-weight: 700; font-size: 15px; transition: transform .2s;
-  }
-  .btn-store:hover { transform: translateY(-2px); }
-  .btn-store svg { width: 20px; height: 20px; }
-  .btn-sub { font-size: 14px; font-weight: 700; opacity: .85; border-bottom: 2px solid rgba(255,255,255,.45); }
+  /* ---------- 単独のアプリ ---------- */
+  .single { display: grid; grid-template-columns: auto 1fr; gap: 20px clamp(18px, 2vw, 28px); align-items: start; padding: clamp(24px, 3vw, 40px); }
+  .single > img { width: clamp(72px, 8vw, 104px); border-radius: 22%; }
+  .single h2 { font-size: clamp(23px, 2.5vw, 32px); font-weight: 900; line-height: 1.3; }
+  .single p { margin-top: 8px; font-size: 15px; }
+  .single .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .single .get.main { background: var(--ink); color: #fff; }
+  .single .get.main:hover { background: #38383d; }
 
-  .d-num { grid-column: span 4; background: var(--tint); color: var(--c); display: flex; flex-direction: column; justify-content: space-between; }
-  .d-num .n { font-size: clamp(80px, 9vw, 128px); font-weight: 900; line-height: .9; letter-spacing: -.04em; }
-  .d-num .l { font-weight: 800; font-size: 17px; color: var(--ink); }
-  .d-num .k { font-size: 13px; font-weight: 700; letter-spacing: .08em; }
-
-  .d-icon { grid-column: span 4; display: grid; place-items: center; background: var(--tile); }
-  .d-icon img { width: 58%; max-width: 200px; border-radius: 22%; box-shadow: 0 24px 60px -20px var(--c); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-  .d-icon:hover img { transform: rotate(-6deg) scale(1.05); }
-
-  .d-feat { grid-column: span 3; display: flex; flex-direction: column; gap: 10px; min-height: 200px; }
-  .d-feat .no { font-size: 13px; font-weight: 900; color: var(--c); letter-spacing: .1em; }
-  .d-feat b { font-size: 18px; font-weight: 800; line-height: 1.45; }
-  .d-feat span { font-size: 13.5px; color: var(--sub); }
-
-  .d-sites { grid-column: span 12; }
-  .d-sites .groups { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 28px; }
-  .d-sites h3 { font-size: 13px; font-weight: 800; color: var(--sub); letter-spacing: .06em; margin-bottom: 12px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips span {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--paper); border-radius: 999px; padding: 7px 14px 7px 12px;
-    font-size: 13.5px; font-weight: 700; white-space: nowrap;
-  }
-  .chips span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
-
-  /* ---------- closing ---------- */
-  .closing { grid-column: span 12; background: var(--ink); color: #fff; text-align: center; padding: clamp(48px, 8vw, 100px) 24px; }
-  .closing h2 { font-size: clamp(32px, 5.4vw, 72px); font-weight: 900; line-height: 1.15; letter-spacing: -.01em; }
-  .closing p { color: rgba(255,255,255,.65); margin-top: 18px; }
-  .closing .icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 36px; }
-  .closing .icons img { width: 64px; height: 64px; border-radius: 16px; transition: transform .25s; }
-  .closing .icons a:hover img { transform: translateY(-6px); }
-  .closing .x-link { margin-top: 32px; font-size: 14px; }
-  .closing .x-link a { display: inline-block; padding: 8px 0; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-
-  footer { padding: 36px 6px 56px; font-size: 12px; color: var(--sub); }
-  footer .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 16px; font-weight: 600; }
+  /* ---------- フッター ---------- */
+  footer { padding: 40px 6px 48px; font-size: 13px; color: var(--sub); }
+  footer .contact { display: flex; flex-wrap: wrap; gap: 4px 28px; color: var(--ink); font-size: 15px; font-weight: 700; }
+  footer .contact a { padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 14px 0; font-weight: 600; }
+  footer .links a { padding: 6px 0; }
   footer .links a:hover { text-decoration: underline; }
-  footer p { margin-bottom: 6px; line-height: 1.7; }
+  footer p { margin-top: 6px; }
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 1080px) {
-    .nav span { display: none; }
-    .nav a { padding: 4px; }
-  }
-  @media (max-width: 980px) {
-    .fact { grid-column: span 6; }
-    .d-main { grid-column: span 12; grid-row: auto; }
-    .d-num, .d-icon { grid-column: span 6; }
-    .d-feat { grid-column: span 6; }
-    .d-sites .groups { grid-template-columns: 1fr; gap: 20px; }
-  }
-  @media (max-width: 760px), (hover: none) {
-    .apps-row { display: grid; grid-template-columns: 1fr 1fr; height: auto; }
-    .app-tile { min-height: 230px; }
-    .app-tile .more { max-height: none; opacity: 1; margin-top: 10px; }
-    .more .catch { white-space: normal; font-size: 14px; }
-    .more .go { display: none; }
-    .apps-row:hover .app-tile, .apps-row .app-tile:hover { flex: 1; }
-  }
-  @media (max-width: 760px) {
-    :root { --r: 22px; --gap: 10px; }
-    .d-icon { display: none; }
-    .d-num { grid-column: span 12; }
-    .app-tile .name { font-size: 19px; white-space: normal; }
-    .app-tile img { width: 48px; height: 48px; border-radius: 12px; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .door { min-height: 0; }
   }
   @media (max-width: 520px) {
-    .apps-row { grid-template-columns: 1fr; }
-    .fact, .d-feat { grid-column: span 12; min-height: 0; gap: 14px; }
+    :root { --r: 22px; --gap: 10px; }
+    .charas { height: 88px; }
+    .rows li { grid-template-columns: 46px 1fr auto; gap: 12px; }
+    .rows img { width: 46px; height: 46px; }
+    .get { padding: 0 15px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <div class="bar">
-      <a class="logo" href="#">ネミル</a>
-      <nav class="nav" id="nav" aria-label="アプリ"></nav>
-    </div>
-  </div>
-</header>
-
 <main class="wrap">
-  <!-- ===== Hero ===== -->
-  <section class="bento">
-    <div class="tile hero-main reveal">
-      <div class="eyebrow">NEMIRU SERIES</div>
-      <h1>いくらで買える？<br><span class="dim">いくらで売れる？</span></h1>
-      <div class="hero-foot">
-        <p>中古の相場から、店頭の商品のネット価格、ふるさと納税の返礼品まで。気になる値段をいくつものサイトでまとめて調べる、6つの無料アプリ「ネミル」シリーズです。</p>
-        <div class="dots" id="dots"></div>
+  <div class="grid">
+
+    <header class="tile hero">
+      <h1>soshiro の<br>アプリ一覧</h1>
+      <p>値段を調べるアプリと、旅先をさがす地図アプリを作っています。どれも無料の iPhone アプリです。</p>
+    </header>
+
+    <!-- ===== ネミル シリーズ ===== -->
+    <section class="tile series nemiru">
+      <a class="door" href="nemiru/index.html">
+        <div>
+          <h2>ネミル シリーズ</h2>
+          <p>中古の相場から、店頭の商品のネット価格、ふるさと納税の返礼品まで。気になる値段を、いくつものサイトでまとめて調べられます。</p>
+        </div>
+        <div class="swatches" aria-hidden="true">
+          <img src="images/icon-sumaho.png" alt=""><img src="images/icon-game.png" alt=""><img src="images/icon-camera.png" alt=""><img src="images/icon-fashion.png" alt=""><img src="images/icon-barcode.png" alt=""><img src="images/icon-furusato.png" alt="">
+        </div>
+        <span class="go">シリーズの紹介を見る</span>
+      </a>
+      <ul class="rows">
+        <li><img src="images/icon-sumaho.png" alt=""><div><b>ネミル スマホ</b><span>中古スマホの相場</span></div><a class="get" href="https://apps.apple.com/jp/app/id6836735752" aria-label="ネミル スマホを App Store で入手">入手</a></li>
+        <li><img src="images/icon-game.png" alt=""><div><b>ネミル ゲーム</b><span>中古ゲームの相場と買取価格</span></div><a class="get" href="https://apps.apple.com/jp/app/id6839527252" aria-label="ネミル ゲームを App Store で入手">入手</a></li>
+        <li><img src="images/icon-camera.png" alt=""><div><b>ネミル カメラ</b><span>中古カメラ・レンズの相場</span></div><a class="get" href="https://apps.apple.com/jp/app/id6839148029" aria-label="ネミル カメラを App Store で入手">入手</a></li>
+        <li><img src="images/icon-fashion.png" alt=""><div><b>ネミル ファッション</b><span>古着・フリマの相場</span></div><a class="get" href="https://apps.apple.com/jp/app/id6838728813" aria-label="ネミル ファッションを App Store で入手">入手</a></li>
+        <li><img src="images/icon-barcode.png" alt=""><div><b>ネミル バーコード</b><span>店頭でネット価格を比較</span></div><a class="get" href="https://apps.apple.com/jp/app/id6842443002" aria-label="ネミル バーコードを App Store で入手">入手</a></li>
+        <li><img src="images/icon-furusato.png" alt=""><div><b>ネミル ふるさと納税</b><span>返礼品の検索と寄付の記録</span></div><a class="get" href="https://apps.apple.com/jp/app/id6845536162" aria-label="ネミル ふるさと納税を App Store で入手">入手</a></li>
+      </ul>
+    </section>
+
+    <!-- ===== 水彩イラストの地図アプリ ===== -->
+    <section class="tile series maps">
+      <a class="door" href="https://soshilow.github.io/map-apps/">
+        <div>
+          <h2>水彩の地図アプリ</h2>
+          <p>お菓子、手仕事、ごはん、撮影スポット。47都道府県の行きたくなる場所を、水彩イラストのピンで探せます。</p>
+        </div>
+        <div class="charas" aria-hidden="true">
+          <img src="images/chara-kashiori.png" alt=""><img src="images/chara-teshigoto.png" alt=""><img src="images/chara-pekopeko.png" alt=""><img src="images/chara-photogeni.png" alt="">
+        </div>
+        <span class="go">4つのアプリの紹介を見る</span>
+      </a>
+      <ul class="rows">
+        <li><img src="images/icon-kashiori.png" alt=""><div><b>カシオリ</b><span>老舗の和菓子や洋菓子、甘味処</span></div><a class="get" href="https://apps.apple.com/jp/app/id6846716765" aria-label="カシオリを App Store で入手">入手</a></li>
+        <li><img src="images/icon-teshigoto.jpg" alt=""><div><b>テシゴト</b><span>伝統工芸の工房と名店</span></div><a class="get" href="https://apps.apple.com/jp/app/id6851095503" aria-label="テシゴトを App Store で入手">入手</a></li>
+        <li><img src="images/icon-pekopeko.jpg" alt=""><div><b>ペコペコ</b><span>ご当地グルメと名物料理</span></div><a class="get" href="https://apps.apple.com/jp/app/id6850228386" aria-label="ペコペコを App Store で入手">入手</a></li>
+        <li><img src="images/icon-photogeni.png" alt=""><div><b>フォトジェニ</b><span>全国の撮影スポット</span></div><span class="soon">公開準備中</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== 単独のアプリ ===== -->
+    <section class="tile single">
+      <img src="images/icon-chrono.png" alt="">
+      <div>
+        <h2>ChronoJapan</h2>
+        <p>近くの神社、お寺、お城、温泉、史跡を地図で探せるアプリ。写真と解説で、その土地の歴史がわかります。</p>
+        <div class="acts"><a class="get main" href="https://apps.apple.com/jp/app/id6842727808" aria-label="ChronoJapan を App Store で入手">App Store で入手</a><a class="get" href="https://soshilow.github.io/chronojapan/" aria-label="ChronoJapan のサポート">サポート</a></div>
       </div>
-    </div>
-    <div class="apps-row" id="apps-row-1"></div>
-    <div class="apps-row" id="apps-row-2"></div>
-  </section>
+    </section>
 
-  <!-- ===== Facts ===== -->
-  <section class="bento">
-    <div class="tile fact ink reveal"><div class="k">対応サイト</div><div class="v"><span id="total-sites">--</span><small>サイト</small></div><p>フリマ・中古店・買取店・通販・ふるさと納税</p></div>
-    <div class="tile fact reveal"><div class="k">価格</div><div class="v">0<small>円</small></div><p>シリーズすべて無料で使えます</p></div>
-    <div class="tile fact reveal"><div class="k">アカウント</div><div class="v">不要</div><p>ダウンロードしてすぐに使えます</p></div>
-    <div class="tile fact reveal"><div class="k">検索履歴・記録</div><div class="v">端末内</div><p>運営者のサーバーへは送信しません</p></div>
-  </section>
+    <section class="tile single">
+      <img src="images/icon-kumamoto.png" alt="">
+      <div>
+        <h2>熊本渋滞</h2>
+        <p>渋滞でイライラした場所に、1票。熊本県内の困っている場所を、みんなの投票で地図にするアプリです。</p>
+        <div class="acts"><a class="get main" href="https://apps.apple.com/jp/app/id6851167431" aria-label="熊本渋滞を App Store で入手">App Store で入手</a><a class="get" href="https://soshilow.github.io/kumamoto-jam/guide.html" aria-label="熊本渋滞の使い方">使い方</a><a class="get" href="https://soshilow.github.io/kumamoto-jam/support.html" aria-label="熊本渋滞のサポート">サポート</a></div>
+      </div>
+    </section>
 
-  <!-- ===== App details (rendered from APPS below) ===== -->
-  <div id="details"></div>
-
-  <!-- ===== Closing ===== -->
-  <section class="bento" style="margin-top:56px">
-    <div class="tile closing reveal">
-      <h2>買う前に、売る前に、<br>まずネミル。</h2>
-      <p>調べたいものに合わせて、6つのアプリから選べます。</p>
-      <div class="icons" id="closing-icons"></div>
-      <p class="x-link">最新情報は X で → <a href="https://x.com/soshiro_app" target="_blank" rel="noopener">@soshiro_app</a></p>
-    </div>
-  </section>
+  </div>
 
   <footer>
-    <div class="links" id="privacy-links"></div>
-    <p>※ネミルシリーズは各サービスの公式アプリではなく、各社とは提携していません。表示される価格・在庫・買取価格・寄付金額は各サイトの情報です。購入や寄付の手続きは各サイトで行います。</p>
-    <p>※各アプリからメルカリ・Amazon・楽天（ふるさと納税を含む）を開くリンクにはアフィリエイト（広告）IDが含まれるものがあり、リンク先での購入・寄付等により運営者が報酬を受け取ることがあります（価格や寄付金額は変わりません）。Amazonのアソシエイトとして、ネミルシリーズは適格販売により収入を得ています。</p>
-    <p>※ふるさと納税の控除上限額は、ご自身で入力する目安です。控除額を保証するものではありません。制度の最新情報は総務省・各自治体の案内をご確認ください。</p>
-    <p>※iPhoneは、米国および他の国々で登録されたApple Inc.の商標です。App Store は Apple Inc. のサービスマークです。各ゲーム機の名称、各サービス名・メーカー名は各社の商標または登録商標です。</p>
-    <p style="margin-top:14px">© 2026 ネミル</p>
+    <div class="contact"><a href="mailto:soshiro.app@gmail.com">soshiro.app@gmail.com</a><a href="https://x.com/soshiro_app" target="_blank" rel="noopener">X @soshiro_app</a></div>
+    <div class="links">
+      <a href="nemiru/index.html#support">ネミルのサポート</a>
+      <a href="https://soshilow.github.io/kashiori-support/">カシオリのサポート</a>
+      <a href="https://soshilow.github.io/teshigoto/">テシゴトのサポート</a>
+      <a href="https://soshilow.github.io/pekopeko/support.html">ペコペコのサポート</a>
+    </div>
+    <p>熊本渋滞は、熊本県・熊本市の公式アプリではありません。地図は実測の交通情報ではなく、利用者の投票結果です。</p>
+    <p>iPhone は Apple Inc. の商標です。App Store は Apple Inc. のサービスマークです。</p>
+    <p>© 2026 soshiro</p>
   </footer>
 </main>
-
-<script>
-/* ============================================================
-   アプリ情報はここだけ編集すればOK
-   store: App Store の URL ／ support: サポートページの URL
-   並び順を変えると、ページの表示順も変わります
-   ============================================================ */
-const APPS = [
-  {
-    id: "sumaho", name: "ネミル スマホ", short: "スマホ", color: "#e34c4c",
-    tag: "中古スマホ相場まとめ検索",
-    catch: "機種と容量を選ぶだけ。",
-    desc: "中古スマートフォンが「いくらで買えるか」「いくらで売れたか」を、フリマと中古ショップでまとめて確認できます。",
-    store: "https://apps.apple.com/jp/app/id6836735752", support: "https://soshilow.github.io/nemiru-iphone/",
-    features: [
-      ["機種・容量を選んでワンタップ", "iPhone SE（第2世代）〜最新モデル。スマホ本体カテゴリで検索。"],
-      ["SIMフリーのみに絞り込み", "販売状況（販売中／売り切れ）や並び順も指定できます。"],
-      ["「マイ機種」で起動からすぐ", "よく調べる機種と容量を最初から選択済みに。"],
-      ["バーコード読み取り", "JAN／ISBN をカメラで読み取って検索。"],
-    ],
-    sites: [
-      ["フリマ・オークション", ["メルカリ","楽天ラクマ","Yahoo!フリマ","ヤフオク"]],
-      ["中古スマホ専門店", ["イオシス","じゃんぱら","ソフマップ","ゲオ","にこスマ","Back Market","ムスビー","ノジマオンライン"]],
-      ["ネット通販", ["Amazon","楽天市場","Yahoo!ショッピング"]],
-    ],
-  },
-  {
-    id: "game", name: "ネミル ゲーム", short: "ゲーム", color: "#209f5a",
-    tag: "中古ゲーム相場まとめ検索",
-    catch: "買うときも、売るときも。",
-    desc: "ゲームソフト・ゲーム機が「いくらで買えるか」「いくらで売れるか」を、フリマと買取店でまとめて確認できます。",
-    store: "https://apps.apple.com/jp/app/id6839527252", support: "https://soshilow.github.io/nemiru-game/",
-    features: [
-      ["最新機種からレトロまで23機種", "各サイトのそのゲーム機カテゴリで検索。"],
-      ["「売る」モード", "フリマの売れた価格と、各店の買取価格を並べて比較。"],
-      ["攻略本・空箱・ジャンクを除外", "ソフト／本体／周辺機器でも絞り込み。"],
-      ["キーワードなしでも一覧", "ゲーム機と種類を選ぶだけで相場をざっと確認。"],
-    ],
-    sites: [
-      ["フリマ・オークション", ["メルカリ","楽天ラクマ","Yahoo!フリマ","ヤフオク"]],
-      ["中古・買取店", ["駿河屋","ブックオフ","ネットオフ","ゲオ","ソフマップ"]],
-      ["ネット通販", ["Amazon","楽天市場","ヨドバシカメラ"]],
-    ],
-  },
-  {
-    id: "camera", name: "ネミル カメラ", short: "カメラ", color: "#213c65",
-    tag: "中古カメラ・レンズ相場検索",
-    catch: "フリマとカメラ店、どっちが安い？",
-    desc: "中古のカメラ・レンズが「いくらで買えるか」「いくらで売れたか」を、フリマと中古カメラ店でまとめて確認できます。",
-    store: "https://apps.apple.com/jp/app/id6839148029", support: "https://soshilow.github.io/nemiru-camera/",
-    features: [
-      ["メーカー＋型番で検索", "キヤノン・ニコン・ソニー・富士フイルム・ライカ など。"],
-      ["中古カメラ店をまとめて", "マップカメラ・キタムラ・フジヤ・ナニワ ほか。"],
-      ["「中古品のみ」で新品を除外", "中古相場だけを比べられます。"],
-      ["アクセサリーも自由に検索", "三脚・カメラバッグ・ストロボなども。"],
-    ],
-    sites: [
-      ["中古カメラ店", ["マップカメラ","カメラのキタムラ","フジヤカメラ","カメラのナニワ","アールイーカメラ","ONE SCENE"]],
-      ["フリマ・オークション", ["メルカリ","楽天ラクマ","Yahoo!フリマ","ヤフオク"]],
-      ["ネット通販", ["Amazon","楽天市場","Yahoo!ショッピング","ヨドバシカメラ","ビックカメラ"]],
-    ],
-  },
-  {
-    id: "fashion", name: "ネミル ファッション", short: "ファッション", color: "#2f6fe8",
-    tag: "古着・フリマ相場検索",
-    catch: "服も靴も、マイサイズで。",
-    desc: "欲しい商品が「いくらで買えるか」を、フリマ・オークション・古着店・ネット通販でまとめて確認できます。",
-    store: "https://apps.apple.com/jp/app/id6838728813", support: "https://soshilow.github.io/nemiru/",
-    features: [
-      ["マイサイズで絞り込み", "性別とサイズを指定。起動時から選択済みに。"],
-      ["古着・ブランド買取店にも", "セカスト・カインドオル・コメ兵・トレファク ほか。"],
-      ["バーコードで本も検索", "ISBN を読み取ると書名を自動で取得。"],
-      ["売り切れ・落札相場も", "販売状況と並び順を指定できます。"],
-    ],
-    sites: [
-      ["フリマ・オークション", ["メルカリ","楽天ラクマ","Yahoo!フリマ","ヤフオク"]],
-      ["古着・リユースショップ", ["セカスト","カインドオル","ベクトルパーク","プレイフル","ALLU","コメ兵","トレファク","ラグタグ"]],
-      ["ネット通販", ["ZOZOTOWN","Amazon","楽天市場","ヨドバシカメラ","ビックカメラ"]],
-    ],
-  },
-  {
-    id: "barcode", name: "ネミル バーコード", short: "バーコード", color: "#0f6b5c",
-    tag: "店頭でネット価格比較",
-    catch: "かざすだけで、ネットの値段。",
-    desc: "お店で見つけた商品のバーコードを読み取ると、4つの通販サイトの検索結果をまとめて読み込み。その場でネットの価格と比べられます。",
-    numLabel: "サイトを同時に表示",
-    store: "https://apps.apple.com/jp/app/id6842443002", support: "https://soshilow.github.io/nemiru-barcode/",
-    features: [
-      ["開いたらすぐスキャン", "起動と同時にスキャナーが立ち上がります。暗い売り場ではライトも。"],
-      ["タブで切り替えて比較", "4サイトを同時に読み込むので、切り替えても待ちません。"],
-      ["商品名を自動で取得", "本は ISBN から書名を取得。履歴にも名前が残ります。"],
-      ["スキャン履歴", "読み取った商品を一覧に。タップでもう一度比べられます。"],
-    ],
-    sites: [
-      ["ネット通販", ["Amazon","ヨドバシカメラ","楽天市場","Yahoo!ショッピング"]],
-    ],
-  },
-  {
-    id: "furusato", name: "ネミル ふるさと納税", short: "ふるさと納税", color: "#7a4e2d",
-    tag: "返礼品まとめ検索",
-    catch: "返礼品さがしも、寄付の記録も。",
-    desc: "同じ返礼品を6つのふるさと納税サイトでまとめて検索。寄付した内容や、ワンストップ特例の申請状況も記録できます。",
-    numLabel: "サイトの返礼品をワンタップで",
-    store: "https://apps.apple.com/jp/app/id6845536162", support: "https://soshilow.github.io/nemiru-furusato/",
-    features: [
-      ["寄付金額で絞り込み", "並び順も、全サイト共通で指定できます。"],
-      ["「今年の残り枠」を確認", "控除上限額の目安を入れると、あといくら寄付できるかがわかります。"],
-      ["寄付をまとめて記録", "自治体・返礼品・金額・サイトを年ごとに集計。"],
-      ["ワンストップ特例の管理", "申請書が未提出の寄付を一覧で確認できます。"],
-    ],
-    sites: [
-      ["ふるさと納税サイト", ["楽天ふるさと納税","さとふる","ふるなび","ふるさとチョイス","Amazonふるさと納税","au PAY ふるさと納税"]],
-    ],
-  },
-];
-
-/* 各サイトの色（アプリ内のボタンと同じ色） */
-const SITE_COLORS = {"メルカリ":"#ff3b4a","楽天ラクマ":"#2e73f5","Yahoo!フリマ":"#0ab85c","ヤフオク":"#f5a60d","Amazon":"#0d8fc7","楽天市場":"#bf0000","Yahoo!ショッピング":"#ff0033","ヨドバシカメラ":"#cc001a","ビックカメラ":"#f27300","イオシス":"#0073bf","じゃんぱら":"#e64c1a","ソフマップ":"#004c99","ゲオ":"#00408c","にこスマ":"#f28c1a","Back Market":"#1a1a1a","ムスビー":"#eb6b14","ノジマオンライン":"#0059c7","駿河屋":"#edb800","ブックオフ":"#005cb2","ネットオフ":"#e6591a","マップカメラ":"#262626","カメラのキタムラ":"#d91a26","フジヤカメラ":"#0059b2","カメラのナニワ":"#008c66","アールイーカメラ":"#8c5933","ONE SCENE":"#0099b2","セカスト":"#0059a6","ベクトルパーク":"#008c80","プレイフル":"#d92633","ZOZOTOWN":"#1a1a1a","ALLU":"#99804c","コメ兵":"#cc1a26","トレファク":"#1a73cc","カインドオル":"#404040","ラグタグ":"#736659","楽天ふるさと納税":"#bf0000","さとふる":"#ed591a","ふるなび":"#008c66","ふるさとチョイス":"#d9264c","Amazonふるさと納税":"#0d8fc7","au PAY ふるさと納税":"#eb6100"};
-
-/* 合計サイト数で二重に数えないための読み替え */
-const SAME_SITE = {"楽天ふるさと納税":"楽天市場","Amazonふるさと納税":"Amazon"};
-
-const APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.51 2.68-1.28z"/></svg>';
-const count = a => a.sites.reduce((n, g) => n + g[1].length, 0);
-const icon = a => `images/icon-${a.id}.png`;
-const $ = id => document.getElementById(id);
-
-$("nav").innerHTML = APPS.map(a => `<a href="#${a.id}"><img src="${icon(a)}" alt=""><span>${a.short}</span></a>`).join("");
-$("dots").innerHTML = APPS.map(a => `<span style="background:${a.color}"></span>`).join("");
-
-const appTile = (a, i) => `
-  <a class="tile app-tile reveal" href="#${a.id}" style="--c:${a.color};transition-delay:${i * 80}ms">
-    <div class="big-glyph" aria-hidden="true">¥</div>
-    <img src="${icon(a)}" alt="${a.name} のアイコン">
-    <div>
-      <div class="name"><small>${a.tag}</small>${a.name}</div>
-      <div class="more"><div class="catch">${a.catch}</div><span class="go">詳しく見る →</span></div>
-    </div>
-    <div class="count"><b>${count(a)}</b>サイト対応</div>
-  </a>`;
-const half = Math.ceil(APPS.length / 2);
-$("apps-row-1").innerHTML = APPS.slice(0, half).map(appTile).join("");
-$("apps-row-2").innerHTML = APPS.slice(half).map(appTile).join("");
-
-$("total-sites").textContent = new Set(APPS.flatMap(a => a.sites.flatMap(g => g[1])).map(s => SAME_SITE[s] || s)).size;
-
-$("details").innerHTML = APPS.map((a, i) => `
-  <div class="section-label">0${i + 1} — ${a.short.toUpperCase()}</div>
-  <section class="bento" id="${a.id}" style="--c:${a.color};--tint:color-mix(in srgb, ${a.color} 12%, white);scroll-margin-top:90px">
-    <div class="tile d-main reveal">
-      <div class="head"><img src="${icon(a)}" alt="${a.name} のアイコン"><div><div class="tag">${a.tag}</div><h2>${a.name}</h2></div></div>
-      <div>
-        <p class="catch">${a.catch}</p>
-        <p class="desc">${a.desc}</p>
-        <div class="actions">
-          <a class="btn-store" href="${a.store}">${APPLE}App Store でダウンロード</a>
-          <a class="btn-sub" href="${a.support}">サポート →</a>
-        </div>
-      </div>
-    </div>
-    <div class="tile d-num reveal"><div class="k">SEARCH</div><div><div class="n">${count(a)}</div><div class="l">${a.numLabel || "サイトをワンタップで"}</div></div></div>
-    <div class="tile d-icon reveal"><img src="${icon(a)}" alt=""></div>
-    ${a.features.map((f, k) => `<div class="tile d-feat reveal" style="transition-delay:${k * 70}ms"><div class="no">0${k + 1}</div><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}
-    <div class="tile d-sites reveal"><div class="groups" style="--cols:${a.sites.length}">
-      ${a.sites.map(g => `<div><h3>${g[0]}</h3><div class="chips">${g[1].map(s => `<span style="--dot:${SITE_COLORS[s] || a.color}">${s}</span>`).join("")}</div></div>`).join("")}
-    </div></div>
-  </section>`).join("");
-
-$("closing-icons").innerHTML = APPS.map(a => `<a href="#${a.id}" title="${a.name}"><img src="${icon(a)}" alt="${a.name}"></a>`).join("");
-$("privacy-links").innerHTML = APPS.map(a => `<a href="${a.support}privacy.html">プライバシーポリシー（${a.short}）</a>`).join("");
-
-/* スクロールでふわっと表示 */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); setTimeout(() => e.target.style.transitionDelay = "", 1200); } }), { threshold: .12 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-</script>
 </body>
 </html>
